@@ -28,7 +28,7 @@
         @enderror
 
         <label for="nomor_telepon">Nomor Telepon</label>
-        <input type="number" name="nomor_telepon" id="nomor_telepon" value="{{ old('nomor_telepon') }}">
+        <input type="tel" name="nomor_telepon" id="nomor_telepon" value="{{ old('nomor_telepon') }}">
         @error('nomor_telepon')
             <div class="error">{{ $message }}</div>
         @enderror
@@ -41,9 +41,9 @@
 
         <label for="status">Status</label>
         <select name="status" id="status">
-            <option selected>Pilih Status</option>
-            <option value="0" {{ old('status') == 0 ? 'selected' : '' }}>Nonaktif</option>
-            <option value="1" {{ old('status') == 1 ? 'selected' : '' }}>Aktif</option>
+            <option value="">Pilih Status</option>
+            <option value="aktif" {{ old('status') === 'aktif' ? 'selected' : '' }}>Aktif</option>
+            <option value="nonaktif" {{ old('status') === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
         </select>
         @error('status')
             <div class="error">{{ $message }}</div>
